@@ -6,10 +6,11 @@ three units, and word gaps seven units — the standard Morse timing ratios.
 Also estimates transmission duration at a given WPM speed.
 
 Run with:  python 20-unique-codes/08-morse-audio-translator.py
-Standard library only (``re``).
+Standard library only (``re``, ``sys``).
 """
 
 import re
+import sys
 
 MORSE = {
     "A": ".-", "B": "-...", "C": "-.-.", "D": "-..", "E": ".", "F": "..-.",
@@ -70,7 +71,6 @@ def decode_morse(morse: str) -> str:
     """
     if not isinstance(morse, str):
         raise TypeError("morse must be a string")
-    import re
     words = []
     for word in re.split(r"\s*/\s*", morse.strip()):
         if not word:
@@ -129,6 +129,7 @@ def estimate_duration_ms(text: str, wpm: float = 20) -> float:
 
 def main() -> None:
     """Demo entry point, run when executed as a script."""
+    sys.stdout.reconfigure(encoding="utf-8")  # block glyphs on Windows consoles
     message = "HELLO WORLD 73"
     morse = encode_morse(message)
     print(f"Text : {message}")
